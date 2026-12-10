@@ -7,14 +7,15 @@ No pip packages, Docker, new personal token or workflow database are required.
 2. Double-click **Start Release Assistant.cmd**. If prompted, select the private
    settings JSON provided by your project maintainer. Repository names, model
    file paths and version-field mappings stay in that local file.
-3. Keep the connection window open. It opens the published web interface.
+3. Keep the connection window open. It opens the same web interface locally,
+   avoiding cross-site connection restrictions in embedded or managed browsers.
 4. If prompted, allow the Release Assistant site to connect to your local network.
    The destination is the helper on 127.0.0.1, not another computer.
 5. If the browser cannot connect, open the **Local interface** link printed in
    the connection window. It serves the same interface from this helper.
 6. Close the connection window or press Ctrl+C when finished.
 
-To always use the local interface, run `python helper.py --local`.
+To use the hosted page with a local connection, run `python helper.py --pages`.
 To verify read-only behavior, run `python helper.py --read-only --local`.
 If port 8765 is busy, close the previous helper or run with `--port 8766`.
 

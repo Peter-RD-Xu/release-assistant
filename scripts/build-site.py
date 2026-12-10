@@ -37,8 +37,8 @@ Engineering numbering comes from GitHub tags and Releases. Production cleanup
 lists the exact Release/tag pairs and assets; production publication precedes
 the PR into main. PR review and merge take place in GitHub.
 
-If your browser cannot connect to the helper from Pages, open its printed local
-interface link. Keep the helper window open while using the application.
+The helper opens the same interface locally by default. Use --pages to open the
+hosted interface instead. Keep the helper window open while using the application.
 
 See connection/README.md for recovery and connection details.
 ''', encoding='utf-8')

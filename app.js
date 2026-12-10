@@ -10,7 +10,8 @@ if(/^http:\/\/127\.0\.0\.1:[0-9]{1,5}$/.test(candidate)&&/^[A-Za-z0-9_-]{30,100}
 }
 // Connection secrets live only in this page's memory, never storage or request URLs.
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
-function showError(error){byId('error').textContent=error.message||String(error);byId('error').hidden=false;}
+function showError(error){byId('error').textContent=error.message||String(error);byId('error').hidden=false;
+  if(bridge&&session&&location.origin!==bridge){byId('local-fallback-link').href=bridge+'/#'+new URLSearchParams({bridge,session});byId('local-fallback').hidden=false;}}
 function clearError(){byId('error').hidden=true;byId('error').textContent='';}
 function setBusy(value,label='Reading GitHub…'){
   busy=value;byId('busy').hidden=!value;byId('busy').textContent=label;
@@ -19,7 +20,7 @@ function setBusy(value,label='Reading GitHub…'){
 }
 async function request(path,payload){
   if(!bridge||!session)throw new Error('Start the connection helper and open its temporary connection link.');
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),180000);
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),path==='session'?12000:180000);
   try{
     const response=await fetch(bridge+'/api/'+path,{method:payload?'POST':'GET',cache:'no-store',credentials:'omit',
       headers:{'X-Release-Session':session,...(payload?{'Content-Type':'application/json'}:{})},

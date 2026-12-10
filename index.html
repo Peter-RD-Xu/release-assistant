@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' http://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Release Assistant</title>
   <link rel="stylesheet" href="style.css?v=5b89bfe02056">
-  <script src="app.js?v=f97be042d6bd" defer></script>
+  <script src="app.js?v=8f7a3b66c247" defer></script>
 </head>
 <body>
   <header class="top"><strong>Release Assistant</strong><span>GitHub release SOP</span><span id="connection-status" role="status">Not connected</span></header>
@@ -17,6 +17,7 @@
       <p>Use the Git login already saved on your computer. Your GitHub credential never enters this page.</p>
       <ol><li><a href="release-assistant-connection.zip" download>Download the connection helper</a> and extract the ZIP.</li><li>Run <strong>Start Release Assistant.cmd</strong>. If prompted, select your private local settings JSON. Requires Git and Python 3.9 or later.</li><li>The helper opens this page with a temporary connection. Keep its window open while working.</li></ol>
       <p class="muted">If your browser asks to connect to your local network, this is the helper on your own computer. You can also use the local interface link printed by the helper.</p>
+      <p id="local-fallback" hidden><a id="local-fallback-link">Open the local interface</a> to use the same features without a cross-site connection.</p>
     </section>
     <div id="connected" hidden>
       <div class="connection"><span id="account"></span><span class="connection-actions"><a id="local-link" hidden>Open local interface</a><button id="disconnect" type="button" class="quiet">Disconnect</button></span></div>

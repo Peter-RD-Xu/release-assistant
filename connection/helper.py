@@ -165,6 +165,7 @@ def main():
     parser = argparse.ArgumentParser(description='Connect Release Assistant to your saved GitHub login.')
     parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--local', action='store_true', help='Open the same interface on localhost.')
+    parser.add_argument('--pages', action='store_true', help='Open GitHub Pages instead of the default local interface.')
     parser.add_argument('--no-browser', action='store_true')
     parser.add_argument('--read-only', action='store_true', help='Verify reads and previews without permitting any GitHub writes.')
     parser.add_argument('--settings', type=Path, help='Private local repository and component settings JSON.')
@@ -199,11 +200,13 @@ def main():
         raise SystemExit('Port is in use. Close the previous helper or run with --port 8766.') from None
     print('Release Assistant connection is running. Keep this window open.', flush=True)
     print('GitHub credentials stay on this computer. No release is performed on startup.', flush=True)
-    print('Open this connection link in your browser:\n' + server.url(args.local), flush=True)
+    use_local = args.local or not args.pages
+    print('Open this connection link in your browser:\n' + server.url(use_local), flush=True)
     print('Local interface (same features):\n' + server.url(True), flush=True)
+    print('Hosted interface (optional):\n' + server.url(False), flush=True)
     print('Press Ctrl+C to disconnect.', flush=True)
     if not args.no_browser:
-        webbrowser.open(server.url(args.local))
+        webbrowser.open(server.url(use_local))
     try:
         server.serve_forever()
     except KeyboardInterrupt:
