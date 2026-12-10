@@ -1,0 +1,6 @@
+{
+  "repository": "your-account/your-repository",
+  "models": {"MODEL": "config/model.inc"},
+  "releaseFunction": "Production version",
+  "fields": {"Component": "COMPONENT_VERSION"}
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' http://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Release Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top"><strong>Release Assistant</strong><span>GitHub release SOP</span><span id="connection-status" role="status">Not connected</span></header>
+  <main>
+    <section id="connect-panel" class="panel">
+      <h1>Connect your GitHub account</h1>
+      <p>Use the Git login already saved on your computer. Your GitHub credential never enters this page.</p>
+      <ol><li><a href="release-assistant-connection.zip" download>Download the connection helper</a> and extract the ZIP.</li><li>Run <strong>Start Release Assistant.cmd</strong>. If prompted, select your private local settings JSON. Requires Git and Python 3.9 or later.</li><li>The helper opens this page with a temporary connection. Keep its window open while working.</li></ol>
+      <p class="muted">If your browser asks to connect to your local network, this is the helper on your own computer. You can also use the local interface link printed by the helper.</p>
+    </section>
+    <div id="connected" hidden>
+      <div class="connection"><span id="account"></span><span class="connection-actions"><a id="local-link" hidden>Open local interface</a><button id="disconnect" type="button" class="quiet">Disconnect</button></span></div>
+      <section class="panel">
+        <h1>Release</h1>
+        <div class="fields"><label>Vehicle model<select id="model"></select></label><label>Production version<input id="version" type="text" placeholder="e.g. 1.2.3" autocomplete="off"></label><button id="refresh" type="button">Refresh progress</button></div>
+        <div id="progress" aria-live="polite"></div>
+      </section>
+      <section id="paste-panel" class="panel">
+        <h2>Paste version table</h2>
+        <label for="table">Copy cells including headers from Excel, or paste a Markdown table</label>
+        <textarea id="table" rows="8" spellcheck="false" placeholder="Function&#9;Current Version&#9;Target Version"></textarea>
+        <p class="muted small">Only Target Version is applied. Spreadsheet Current Version and Release status are ignored. Blank targets keep the .inc value.</p>
+        <button id="preview" type="button" class="primary">Read GitHub and preview</button>
+      </section>
+      <section id="review-panel" class="panel" hidden></section>
+      <section id="confirm-panel" class="panel" hidden></section>
+      <section id="result-panel" class="panel" hidden aria-live="polite"></section>
+    </div>
+    <p id="busy" hidden role="status">Reading GitHub…</p>
+    <div id="error" class="error" role="alert" hidden></div>
+  </main>
+  <footer>Live GitHub operations · Every publication requires your confirmation · No release database</footer>
+</body>
+</html>
